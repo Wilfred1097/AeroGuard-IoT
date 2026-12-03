@@ -341,7 +341,7 @@
             <i class="bi bi-shield-exclamation text-info fs-1"></i>
           </div>
           <h1 class="h4 fw-bold text-adaptive-primary mb-1">AeroGuard IoT</h1>
-          <p class="text-adaptive-muted small mb-0">ESP32 &amp; MQ2 Gas Leakage Telemetry Portal</p>
+          <p class="text-adaptive-muted small mb-0">ESP8266 &amp; MQ2 Gas Leakage Telemetry Portal</p>
         </div>
 
         <!-- Static Demo Credentials Callout -->
@@ -407,7 +407,7 @@
           </span>
           <div>
             <span class="d-block lh-1">AeroGuard IoT</span>
-            <span class="text-adaptive-muted fw-normal" style="font-size: 0.72rem;">ESP32 + MQ2 Gas Telemetry</span>
+            <span class="text-adaptive-muted fw-normal" style="font-size: 0.72rem;">ESP8266 + MQ2 Gas Telemetry</span>
           </div>
         </a>
 
@@ -464,7 +464,7 @@
             <div>
               <div class="d-flex align-items-center gap-2">
                 <span class="badge bg-white text-danger fw-bold">CRITICAL GAS LEAKAGE DETECTED</span>
-                <span class="font-mono text-white small fw-bold" id="alarmNodeBadge">NODE: ESP32-MQ2-01</span>
+                <span class="font-mono text-white small fw-bold" id="alarmNodeBadge">NODE: ESP8266-MQ2-01</span>
               </div>
               <p class="text-white mb-0 small mt-1">
                 MQ2 sensor concentration reached <strong id="alarmPpmText" class="font-mono">0 PPM</strong> (Threshold: 400 PPM). Automated exhaust relay &amp; solenoid shutoff triggered!
@@ -487,7 +487,7 @@
               <span class="text-adaptive-muted small fw-medium">Active Sensor Node</span>
               <span class="badge bg-success bg-opacity-15 text-success border border-success border-opacity-25">ONLINE</span>
             </div>
-            <div class="h5 fw-bold text-adaptive-primary font-mono mb-1">ESP32-MQ2-01</div>
+            <div class="h5 fw-bold text-adaptive-primary font-mono mb-1">ESP8266-MQ2-01</div>
             <div class="small text-adaptive-muted"><i class="bi bi-wifi text-info me-1"></i>RSSI: -54 dBm &bull; Kitchen/Lab Bay</div>
           </div>
         </div>
@@ -726,7 +726,7 @@
                 <span class="input-group-text input-group-text-adaptive">
                   <i class="bi bi-search"></i>
                 </span>
-                <input type="text" id="filterSearchInput" class="form-control form-control-adaptive" placeholder="e.g., ESP32, Solenoid, Calibration..." />
+                <input type="text" id="filterSearchInput" class="form-control form-control-adaptive" placeholder="e.g., ESP8266-01..." />
               </div>
             </div>
 
@@ -749,7 +749,6 @@
                 <th>Sensor Node</th>
                 <th>Gas Level</th>
                 <th>Event Type</th>
-                <th>Status</th>
                 <th class="pe-3">Automated / Operator Action</th>
               </tr>
             </thead>
@@ -791,7 +790,7 @@
           <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start border-bottom border-secondary border-opacity-25 pb-3 mb-4 gap-2">
             <div>
               <h4 class="fw-bold text-adaptive-primary mb-1">AeroGuard IoT Safety &amp; Telemetry Report</h4>
-              <p class="text-adaptive-muted small mb-0">Hardware Unit: ESP32 Microcontroller + MQ2 Gas Sensor Array</p>
+              <p class="text-adaptive-muted small mb-0">Hardware Unit: ESP8266 Microcontroller + MQ2 Gas Sensor Array</p>
             </div>
             <div class="text-sm-end small">
               <div class="text-adaptive-muted">Generated On: <strong id="reportGeneratedTimestamp" class="text-adaptive-primary font-mono"></strong></div>
@@ -838,7 +837,6 @@
                   <th>Node ID</th>
                   <th>Gas (PPM)</th>
                   <th>Event Type</th>
-                  <th>Status</th>
                   <th>Action Taken</th>
                 </tr>
               </thead>
@@ -881,20 +879,20 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: ESP8266 / ESP32 HARDWARE API PAYLOAD REFERENCE
+       MODAL 2: ESP8266 / ESP8266 HARDWARE API PAYLOAD REFERENCE
   ====================================================================== -->
   <div class="modal fade" id="espPayloadModal" tabindex="-1" aria-labelledby="espPayloadModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content modal-content-adaptive">
         <div class="modal-header border-secondary border-opacity-25">
           <h5 class="modal-title fw-bold text-adaptive-primary" id="espPayloadModalLabel">
-            <i class="bi bi-motherboard text-info me-2"></i>ESP8266 / ESP32 Firmware Integration Reference
+            <i class="bi bi-motherboard text-info me-2"></i>ESP8266 / ESP8266 Firmware Integration Reference
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <p class="text-adaptive-muted small">
-            Configure your ESP32 / ESP8266 microcontroller (using Arduino IDE &amp; <code>HTTPClient.h</code> + <code>ArduinoJson.h</code>) to send periodic MQ2 sensor readings to your backend endpoint:
+            Configure your ESP8266 / ESP8266 microcontroller (using Arduino IDE &amp; <code>HTTPClient.h</code> + <code>ArduinoJson.h</code>) to send periodic MQ2 sensor readings to your backend endpoint:
           </p>
 
           <div class="mb-3">
@@ -908,7 +906,7 @@
           <div class="mb-3">
             <label class="form-label small fw-semibold text-info">JSON Telemetry Payload Structure</label>
             <pre class="p-3 rounded-3 bg-dark border border-secondary border-opacity-25 font-mono small text-success mb-0 overflow-auto">{
-  "device_id": "ESP32-MQ2-01",
+  "device_id": "ESP8266-MQ2-01",
   "sensor_type": "MQ-2",
   "raw_adc": 1890,
   "voltage": 1.52,
@@ -921,7 +919,7 @@
 
           <div class="alert alert-secondary bg-secondary bg-opacity-10 border-secondary border-opacity-25 small mb-0 text-adaptive-body">
             <i class="bi bi-info-circle-fill text-info me-1"></i>
-            <strong>Hardware Tip:</strong> Ensure your MQ2 sensor undergoes a 24–48 hour initial burn-in (preheat) and uses a voltage divider (5V to 3.3V) when connected to an ESP32 ADC pin to prevent GPIO damage.
+            <strong>Hardware Tip:</strong> Ensure your MQ2 sensor undergoes a 24–48 hour initial burn-in (preheat) and uses a voltage divider (5V to 3.3V) when connected to an ESP8266 ADC pin to prevent GPIO damage.
           </div>
         </div>
         <div class="modal-footer border-secondary border-opacity-25">
@@ -941,7 +939,7 @@
   <script>
     /**
      * =========================================================================
-     * AEROGUARD IoT - ESP32 & MQ2 GAS LEAKAGE DETECTION APPLICATION
+     * AEROGUARD IoT - ESP8266 & MQ2 GAS LEAKAGE DETECTION APPLICATION
      * =========================================================================
      */
 
@@ -1081,11 +1079,10 @@
           timestampObj: new Date(d0.getTime() - 1000 * 60 * 18),
           isoDate: getManilaISODate(d0),
           formattedTime: formatManilaDateTime(new Date(d0.getTime() - 1000 * 60 * 18)),
-          nodeId: 'ESP32-MQ2-01',
+          nodeId: 'ESP8266-MQ2-01',
           ppm: 92,
           type: 'SYSTEM_INFO',
           typeLabel: 'System Online / Calibration',
-          status: 'Completed',
           action: 'Baseline R0 auto-calibration verified (Clean Air)'
         },
         {
@@ -1093,11 +1090,10 @@
           timestampObj: d1,
           isoDate: getManilaISODate(d1),
           formattedTime: formatManilaDateTime(d1),
-          nodeId: 'ESP32-MQ2-01',
+          nodeId: 'ESP8266-MQ2-01',
           ppm: 615,
           type: 'CRITICAL_LEAK',
           typeLabel: 'Critical Gas Leakage',
-          status: 'Resolved',
           action: 'Solenoid gas valve closed & exhaust fan activated'
         },
         {
@@ -1105,23 +1101,21 @@
           timestampObj: d2,
           isoDate: getManilaISODate(d2),
           formattedTime: formatManilaDateTime(d2),
-          nodeId: 'ESP32-MQ2-01',
+          nodeId: 'ESP8266-MQ2-01',
           ppm: 318,
           type: 'WARNING_ALERT',
           typeLabel: 'Elevated Gas Warning',
-          status: 'Acknowledged',
-          action: 'Elevated LPG vapor detected; SMS alert sent to operator'
+          action: 'Minor solvent fume spike; ventilation cleared area'
         },
         {
           id: 'EVT-1043',
           timestampObj: d3,
           isoDate: getManilaISODate(d3),
           formattedTime: formatManilaDateTime(d3),
-          nodeId: 'ESP32-MQ2-01',
+          nodeId: 'ESP8266-MQ2-01',
           ppm: 540,
           type: 'CRITICAL_LEAK',
           typeLabel: 'Critical Gas Leakage',
-          status: 'Resolved',
           action: 'Emergency buzzer triggered; operator inspected manifold'
         },
         {
@@ -1129,23 +1123,21 @@
           timestampObj: d4,
           isoDate: getManilaISODate(d4),
           formattedTime: formatManilaDateTime(d4),
-          nodeId: 'ESP32-MQ2-01',
+          nodeId: 'ESP8266-MQ2-01',
           ppm: 78,
           type: 'SYSTEM_INFO',
           typeLabel: 'System Online / Calibration',
-          status: 'Completed',
-          action: 'ESP32 firmware watchdog reboot & Wi-Fi reconnect'
+          action: 'ESP8266 firmware watchdog reboot & Wi-Fi reconnect'
         },
         {
           id: 'EVT-1041',
           timestampObj: d5,
           isoDate: getManilaISODate(d5),
           formattedTime: formatManilaDateTime(d5),
-          nodeId: 'ESP32-MQ2-01',
+          nodeId: 'ESP8266-MQ2-01',
           ppm: 274,
           type: 'WARNING_ALERT',
           typeLabel: 'Elevated Gas Warning',
-          status: 'Resolved',
           action: 'Minor solvent fume spike; ventilation cleared area'
         }
       ];
@@ -1197,7 +1189,7 @@
         Swal.fire({
           icon: 'success',
           title: 'Access Granted',
-          text: 'Connecting to ESP32-MQ2-01 live telemetry stream...',
+          text: 'Connecting to ESP8266-MQ2-01 live telemetry stream...',
           timer: 1300,
           showConfirmButton: false
         }).then(() => {
@@ -1391,7 +1383,7 @@
       gaugeArc.style.strokeDashoffset = dashOffset;
       livePpmEl.textContent = clampedPpm;
 
-      // Simulated ESP32 12-bit ADC (0 - 4095) and Vout (0 - 3.3V)
+      // Simulated ESP8266 12-bit ADC (0 - 4095) and Vout (0 - 3.3V)
       const simulatedAdc = Math.min(4095, Math.round((clampedPpm / 1000) * 3850 + 120));
       const simulatedVoltage = ((simulatedAdc / 4095) * 3.3).toFixed(2);
       telemetryAdc.textContent = `${simulatedAdc} / 4095`;
@@ -1466,11 +1458,10 @@
           if (currentPpm >= GAS_THRESHOLDS.CRITICAL && !spikeCooldown) {
             spikeCooldown = true;
             appendNewEvent({
-              nodeId: 'ESP32-MQ2-01',
+              nodeId: 'ESP8266-MQ2-01',
               ppm: currentPpm,
               type: 'CRITICAL_LEAK',
               typeLabel: 'Critical Gas Leakage',
-              status: 'Active Alarm',
               action: 'Gradual leak threshold crossed; solenoid shutoff & alarm engaged'
             });
           }
@@ -1540,11 +1531,10 @@
       pushTelemetryPoint(currentPpm);
 
       appendNewEvent({
-        nodeId: 'ESP32-MQ2-01',
+        nodeId: 'ESP8266-MQ2-01',
         ppm: currentPpm,
         type: 'CRITICAL_LEAK',
         typeLabel: 'Critical Gas Leakage',
-        status: 'Active Alarm',
         action: 'Instant critical leak detected; gas valve closed & siren triggered'
       });
 
@@ -1564,11 +1554,10 @@
       pushTelemetryPoint(currentPpm);
 
       appendNewEvent({
-        nodeId: 'ESP32-MQ2-01',
+        nodeId: 'ESP8266-MQ2-01',
         ppm: currentPpm,
         type: 'SYSTEM_INFO',
         typeLabel: 'System Online / Calibration',
-        status: 'Completed',
         action: actionNote
       });
     }
@@ -1698,7 +1687,6 @@
             <td class="font-mono small">${evt.nodeId}</td>
             <td class="font-mono ${ppmColorClass}">${evt.ppm} PPM</td>
             <td>${getEventBadgeHtml(evt.type, evt.typeLabel)}</td>
-            <td><span class="badge bg-secondary bg-opacity-25 text-adaptive-primary">${evt.status}</span></td>
             <td class="pe-3 small text-adaptive-muted">${evt.action}</td>
           </tr>
         `;
