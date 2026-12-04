@@ -278,20 +278,50 @@
 
     /* Print Styles for Summary Report (Always Light Paper Styling) */
     @media print {
-      body * {
-        visibility: hidden;
+      @page {
+        size: auto;
+        margin: 12mm;
       }
-      #printableReportArea, #printableReportArea * {
-        visibility: visible;
-      }
-      #printableReportArea {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
         background: #ffffff !important;
         color: #0f172a !important;
-        padding: 20px;
+      }
+      body > *:not(#reportSummaryModal) {
+        display: none !important;
+      }
+      .modal-backdrop {
+        display: none !important;
+      }
+      #reportSummaryModal,
+      #reportSummaryModal .modal-dialog,
+      #reportSummaryModal .modal-content {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+      #printableReportArea {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+      }
+      #printableReportArea .table-responsive {
+        overflow: visible !important;
       }
       #printableReportArea .text-adaptive-primary,
       #printableReportArea .text-adaptive-muted,
@@ -345,7 +375,7 @@
         </div>
 
         <!-- Static Demo Credentials Callout -->
-        <div class="alert alert-info bg-info bg-opacity-10 border-info border-opacity-25 rounded-3 py-2 px-3 mb-4 d-flex align-items-center justify-content-between">
+        <div class="alert alert-info bg-info bg-opacity-10 border-info border-opacity-25 rounded-3 py-2 px-3 mb-4 d-flex align-items-center justify-content-between d-none">
           <div class="small">
             <span class="text-info fw-semibold d-block"><i class="bi bi-key-fill me-1"></i>Demo Operator Access</span>
             <span class="text-adaptive-primary font-mono" style="font-size: 0.8rem;">User: <strong>admin</strong> | Pass: <strong>admin123</strong></span>
@@ -363,7 +393,7 @@
               <span class="input-group-text input-group-text-adaptive">
                 <i class="bi bi-person"></i>
               </span>
-              <input type="text" class="form-control form-control-adaptive" id="usernameInput" placeholder="Enter username" value="admin" required />
+              <input type="text" class="form-control form-control-adaptive" id="usernameInput" placeholder="Enter username" value="" required />
             </div>
           </div>
 
@@ -373,7 +403,7 @@
               <span class="input-group-text input-group-text-adaptive">
                 <i class="bi bi-lock"></i>
               </span>
-              <input type="password" class="form-control form-control-adaptive" id="passwordInput" placeholder="Enter password" value="admin123" required />
+              <input type="password" class="form-control form-control-adaptive" id="passwordInput" placeholder="Enter password" value="" required />
               <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn" aria-label="Toggle password visibility">
                 <i class="bi bi-eye"></i>
               </button>
@@ -385,7 +415,7 @@
           </button>
         </form>
 
-        <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-10">
+        <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-10 d-none">
           <span class="text-adaptive-muted" style="font-size: 0.75rem;">
             <i class="bi bi-cpu me-1 text-info"></i>Firmware Protocol: HTTP/MQTT JSON v2.4 &bull; Asia/Manila (PST)
           </span>
@@ -423,12 +453,6 @@
           <button type="button" class="btn btn-sm theme-toggle-btn rounded-3 px-2 px-sm-3 d-flex align-items-center gap-2 js-theme-toggle" aria-label="Toggle color theme" title="Switch Light / Dark Theme">
             <i class="bi bi-sun-fill text-warning js-theme-icon"></i>
             <span class="d-none d-md-inline small fw-medium js-theme-label">Light Mode</span>
-          </button>
-
-          <!-- ESP API Reference Button -->
-          <button type="button" class="btn btn-sm btn-outline-info rounded-3 d-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#espPayloadModal">
-            <i class="bi bi-code-slash"></i>
-            <span class="d-none d-sm-inline">ESP API Payload</span>
           </button>
 
           <!-- Operator Profile & Logout -->
@@ -529,10 +553,10 @@
       <!-- REAL-TIME MONITORING & HARDWARE SIMULATION ROW -->
       <div class="row g-4 mb-4">
         <!-- Left Column: Live MQ2 Gauge + Simulation Controls -->
-        <div class="col-12 col-lg-5 col-xl-4 d-flex flex-column gap-4">
+        <div class="col-12 col-lg-5 col-xl-4 d-flex flex-column">
           
           <!-- Live Concentration Gauge Card -->
-          <div class="iot-card">
+          <div class="iot-card h-100 d-flex flex-column justify-content-between">
             <div class="iot-card-header d-flex align-items-center justify-content-between">
               <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-speedometer2 text-info"></i>
@@ -543,24 +567,24 @@
               </span>
             </div>
 
-            <div class="p-4 text-center">
+            <div class="p-4 text-center my-auto">
               <!-- SVG Arc Gauge -->
-              <div class="gauge-container mb-2">
+              <div class="gauge-container mb-3">
                 <svg viewBox="0 0 240 140" class="w-100 h-100 overflow-visible">
                   <!-- Background Track (180 deg semi-circle: radius 95, center 120,120) -->
                   <path d="M 25 120 A 95 95 0 0 1 215 120" class="gauge-arc-bg" />
                   <!-- Active Value Arc (Total length ~ 298.45) -->
                   <path id="gaugeProgressArc" d="M 25 120 A 95 95 0 0 1 215 120" class="gauge-arc-fill"
-                        stroke-dasharray="298.45" stroke-dashoffset="260" />
+                        stroke-dasharray="298.45" stroke-dashoffset="298.45" />
                 </svg>
                 <div class="position-absolute start-50 translate-middle-x text-center" style="bottom: 8px;">
-                  <div id="livePpmValue" class="display-5 fw-bold font-mono text-adaptive-primary lh-1">84</div>
+                  <div id="livePpmValue" class="display-5 fw-bold font-mono text-adaptive-primary lh-1">0</div>
                   <div class="text-adaptive-muted small fw-semibold mt-1">PARTS PER MILLION (PPM)</div>
                 </div>
               </div>
 
               <!-- Scale Labels -->
-              <div class="d-flex justify-content-between text-adaptive-muted font-mono px-3 mb-3" style="font-size: 0.72rem;">
+              <div class="d-flex justify-content-between text-adaptive-muted font-mono px-3 mb-4" style="font-size: 0.72rem;">
                 <span>0 PPM</span>
                 <span class="text-warning fw-semibold">250 (WARN)</span>
                 <span class="text-danger fw-semibold">400+ (LEAK)</span>
@@ -572,13 +596,13 @@
                 <div class="col-4">
                   <div class="p-2 rounded-3 bg-adaptive-subcard">
                     <div class="text-adaptive-muted" style="font-size: 0.68rem;">RAW ADC</div>
-                    <div id="telemetryAdc" class="font-mono fw-bold text-adaptive-primary small">344 / 4095</div>
+                    <div id="telemetryAdc" class="font-mono fw-bold text-adaptive-primary small">0 / 4095</div>
                   </div>
                 </div>
                 <div class="col-4">
                   <div class="p-2 rounded-3 bg-adaptive-subcard">
                     <div class="text-adaptive-muted" style="font-size: 0.68rem;">SENSOR Vout</div>
-                    <div id="telemetryVoltage" class="font-mono fw-bold text-adaptive-primary small">0.28 V</div>
+                    <div id="telemetryVoltage" class="font-mono fw-bold text-adaptive-primary small">0.00 V</div>
                   </div>
                 </div>
                 <div class="col-4">
@@ -587,45 +611,6 @@
                     <div id="telemetryRelay" class="font-mono fw-bold text-success small">OPEN (OK)</div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hardware Simulation / Test Control Panel -->
-          <div class="iot-card">
-            <div class="iot-card-header d-flex align-items-center justify-content-between">
-              <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-cpu-fill text-info"></i>
-                <h2 class="h6 fw-bold mb-0 text-adaptive-primary">ESP / MQ2 Hardware Simulator</h2>
-              </div>
-              <span class="badge bg-secondary bg-opacity-25 text-adaptive-primary font-mono" style="font-size: 0.68rem;">1Hz Stream</span>
-            </div>
-
-            <div class="p-3">
-              <p class="text-adaptive-muted small mb-3">
-                Test how your dashboard reacts to live ESP microcontroller telemetry packets and automatic incident logging:
-              </p>
-
-              <div class="d-grid gap-2">
-                <button type="button" id="simNormalBtn" class="btn btn-sm btn-outline-success text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 active">
-                  <span><i class="bi bi-shield-check me-2"></i>Normal Ambient Baseline</span>
-                  <span class="font-mono small">~75–110 PPM</span>
-                </button>
-
-                <button type="button" id="simGradualSpikeBtn" class="btn btn-sm btn-outline-warning text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3">
-                  <span><i class="bi bi-graph-up me-2"></i>Simulate Gradual Gas Spike</span>
-                  <span class="font-mono small">Ramps &rarr; 520 PPM</span>
-                </button>
-
-                <button type="button" id="simEmergencyLeakBtn" class="btn btn-sm btn-danger text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3 fw-semibold">
-                  <span><i class="bi bi-exclamation-octagon-fill me-2"></i>Trigger Critical Gas Leak</span>
-                  <span class="font-mono small">680 PPM + Log</span>
-                </button>
-
-                <button type="button" id="simResetSystemBtn" class="btn btn-sm btn-outline-secondary text-start d-flex align-items-center justify-content-between px-3 py-2 rounded-3">
-                  <span><i class="bi bi-arrow-counterclockwise me-2"></i>Reset &amp; Recalibrate Sensor</span>
-                  <span class="font-mono small">Logs Reset</span>
-                </button>
               </div>
             </div>
           </div>
@@ -703,7 +688,6 @@
                 <option value="ALL">All Event Types</option>
                 <option value="CRITICAL_LEAK">Critical Gas Leakage</option>
                 <option value="WARNING_ALERT">Elevated Gas Warning</option>
-                <option value="SYSTEM_INFO">System Online / Calibration</option>
               </select>
             </div>
 
@@ -749,7 +733,7 @@
                 <th>Sensor Node</th>
                 <th>Gas Level</th>
                 <th>Event Type</th>
-                <th class="pe-3">Automated / Operator Action</th>
+                <th class="pe-3 d-none">Automated / Operator Action</th>
               </tr>
             </thead>
             <tbody id="eventsTableBody">
@@ -878,57 +862,6 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL 2: ESP8266 / ESP8266 HARDWARE API PAYLOAD REFERENCE
-  ====================================================================== -->
-  <div class="modal fade" id="espPayloadModal" tabindex="-1" aria-labelledby="espPayloadModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content modal-content-adaptive">
-        <div class="modal-header border-secondary border-opacity-25">
-          <h5 class="modal-title fw-bold text-adaptive-primary" id="espPayloadModalLabel">
-            <i class="bi bi-motherboard text-info me-2"></i>ESP8266 / ESP8266 Firmware Integration Reference
-          </h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <p class="text-adaptive-muted small">
-            Configure your ESP8266 / ESP8266 microcontroller (using Arduino IDE &amp; <code>HTTPClient.h</code> + <code>ArduinoJson.h</code>) to send periodic MQ2 sensor readings to your backend endpoint:
-          </p>
-
-          <div class="mb-3">
-            <label class="form-label small fw-semibold text-info">REST API Endpoint</label>
-            <div class="p-2 rounded-3 bg-dark border border-secondary border-opacity-25 font-mono small text-light d-flex justify-content-between align-items-center">
-              <span>POST https://api.aeroguard-iot.local/v1/telemetry/mq2</span>
-              <span class="badge bg-info text-dark">application/json</span>
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label small fw-semibold text-info">JSON Telemetry Payload Structure</label>
-            <pre class="p-3 rounded-3 bg-dark border border-secondary border-opacity-25 font-mono small text-success mb-0 overflow-auto">{
-  "device_id": "ESP8266-MQ2-01",
-  "sensor_type": "MQ-2",
-  "raw_adc": 1890,
-  "voltage": 1.52,
-  "gas_ppm": 465,
-  "threshold_exceeded": true,
-  "relay_shutoff_active": true,
-  "wifi_rssi": -54
-}</pre>
-          </div>
-
-          <div class="alert alert-secondary bg-secondary bg-opacity-10 border-secondary border-opacity-25 small mb-0 text-adaptive-body">
-            <i class="bi bi-info-circle-fill text-info me-1"></i>
-            <strong>Hardware Tip:</strong> Ensure your MQ2 sensor undergoes a 24–48 hour initial burn-in (preheat) and uses a voltage divider (5V to 3.3V) when connected to an ESP8266 ADC pin to prevent GPIO damage.
-          </div>
-        </div>
-        <div class="modal-footer border-secondary border-opacity-25">
-          <button type="button" class="btn btn-info text-dark fw-semibold" data-bs-dismiss="modal">Got It</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Chart.js -->
@@ -945,14 +878,13 @@
 
     // --- Theme Persistence & Dynamic Theme Switcher ---
     const THEME_STORAGE_KEY = 'aeroguard_iot_theme';
+    const AUTH_STORAGE_KEY = 'aeroguard_iot_auth_session';
+    const FETCH_DATA_URL = 'includes/fetch_data.php';
+    const UPDATE_DATA_URL = 'includes/update_data.php';
+    const DEVICE_ID = 'ESP8266-MQ2-01';
     let currentTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
 
-    // --- Static Credentials & Threshold Constants ---
-    const STATIC_CREDENTIALS = {
-      username: 'admin',
-      password: 'admin123'
-    };
-
+    // --- Threshold Constants (Synced with DB device thresholds on load) ---
     const GAS_THRESHOLDS = {
       WARNING: 250,   // Elevated gas concentration (PPM)
       CRITICAL: 400,  // Critical gas leakage detected (PPM)
@@ -961,13 +893,58 @@
 
     // --- Application State (Declared prior to applyTheme call) ---
     let isAuthenticated = false;
+    let currentUser = null;
     let isStreaming = true;
-    let simulationMode = 'NORMAL'; // 'NORMAL' | 'GRADUAL_SPIKE'
-    let currentPpm = 84;
-    let spikeCooldown = false;
+    let currentPpm = 0;
     let telemetryChart = null;
     let streamIntervalId = null;
     let clockIntervalId = null;
+    let eventLogs = [];
+
+    // =========================================================================
+    // API HELPERS (CONNECTS TO includes/fetch_data.php & includes/update_data.php)
+    // =========================================================================
+    async function requestFetchData(params = {}) {
+      const url = new URL(FETCH_DATA_URL, window.location.href);
+      Object.entries(params).forEach(([key, val]) => {
+        if (val !== undefined && val !== null && val !== '') {
+          url.searchParams.set(key, val);
+        }
+      });
+
+      const response = await fetch(url.toString(), {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+
+      const data = await response.json();
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || `Failed to fetch data (${response.status})`);
+      }
+
+      return data;
+    }
+
+    async function requestUpdateData(mode, payload = {}) {
+      const url = new URL(UPDATE_DATA_URL, window.location.href);
+      url.searchParams.set('mode', mode);
+
+      const response = await fetch(url.toString(), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || `Failed to update data (${response.status})`);
+      }
+
+      return data;
+    }
 
     function getChartThemeTokens(theme) {
       const isDark = theme === 'dark';
@@ -1061,93 +1038,8 @@
       return `${y}-${m}-${d}`;
     }
 
-    // --- Pre-Populated Realistic Historical Events ---
-    function createInitialEvents() {
-      const now = new Date();
-      const dayMs = 24 * 60 * 60 * 1000;
-
-      const d0 = now;
-      const d1 = new Date(now.getTime() - 1 * dayMs - 3600 * 1000 * 2);
-      const d2 = new Date(now.getTime() - 2 * dayMs - 3600 * 1000 * 5);
-      const d3 = new Date(now.getTime() - 4 * dayMs - 3600 * 1000 * 1);
-      const d4 = new Date(now.getTime() - 6 * dayMs - 3600 * 1000 * 4);
-      const d5 = new Date(now.getTime() - 9 * dayMs);
-
-      return [
-        {
-          id: 'EVT-1046',
-          timestampObj: new Date(d0.getTime() - 1000 * 60 * 18),
-          isoDate: getManilaISODate(d0),
-          formattedTime: formatManilaDateTime(new Date(d0.getTime() - 1000 * 60 * 18)),
-          nodeId: 'ESP8266-MQ2-01',
-          ppm: 92,
-          type: 'SYSTEM_INFO',
-          typeLabel: 'System Online / Calibration',
-          action: 'Baseline R0 auto-calibration verified (Clean Air)'
-        },
-        {
-          id: 'EVT-1045',
-          timestampObj: d1,
-          isoDate: getManilaISODate(d1),
-          formattedTime: formatManilaDateTime(d1),
-          nodeId: 'ESP8266-MQ2-01',
-          ppm: 615,
-          type: 'CRITICAL_LEAK',
-          typeLabel: 'Critical Gas Leakage',
-          action: 'Solenoid gas valve closed & exhaust fan activated'
-        },
-        {
-          id: 'EVT-1044',
-          timestampObj: d2,
-          isoDate: getManilaISODate(d2),
-          formattedTime: formatManilaDateTime(d2),
-          nodeId: 'ESP8266-MQ2-01',
-          ppm: 318,
-          type: 'WARNING_ALERT',
-          typeLabel: 'Elevated Gas Warning',
-          action: 'Minor solvent fume spike; ventilation cleared area'
-        },
-        {
-          id: 'EVT-1043',
-          timestampObj: d3,
-          isoDate: getManilaISODate(d3),
-          formattedTime: formatManilaDateTime(d3),
-          nodeId: 'ESP8266-MQ2-01',
-          ppm: 540,
-          type: 'CRITICAL_LEAK',
-          typeLabel: 'Critical Gas Leakage',
-          action: 'Emergency buzzer triggered; operator inspected manifold'
-        },
-        {
-          id: 'EVT-1042',
-          timestampObj: d4,
-          isoDate: getManilaISODate(d4),
-          formattedTime: formatManilaDateTime(d4),
-          nodeId: 'ESP8266-MQ2-01',
-          ppm: 78,
-          type: 'SYSTEM_INFO',
-          typeLabel: 'System Online / Calibration',
-          action: 'ESP8266 firmware watchdog reboot & Wi-Fi reconnect'
-        },
-        {
-          id: 'EVT-1041',
-          timestampObj: d5,
-          isoDate: getManilaISODate(d5),
-          formattedTime: formatManilaDateTime(d5),
-          nodeId: 'ESP8266-MQ2-01',
-          ppm: 274,
-          type: 'WARNING_ALERT',
-          typeLabel: 'Elevated Gas Warning',
-          action: 'Minor solvent fume spike; ventilation cleared area'
-        }
-      ];
-    }
-
-    let eventLogs = createInitialEvents();
-    let nextEventSeq = 1047;
-
     // =========================================================================
-    // 1. AUTHENTICATION & NAVIGATION LOGIC
+    // 1. AUTHENTICATION & NAVIGATION LOGIC (USES update_data.php?mode=login)
     // =========================================================================
     const loginView = document.getElementById('loginView');
     const dashboardView = document.getElementById('dashboardView');
@@ -1157,8 +1049,8 @@
 
     // Fill Demo Credentials Button
     document.getElementById('fillDemoBtn').addEventListener('click', () => {
-      usernameInput.value = STATIC_CREDENTIALS.username;
-      passwordInput.value = STATIC_CREDENTIALS.password;
+      usernameInput.value = 'admin';
+      passwordInput.value = 'admin123';
       Swal.fire({
         toast: true,
         position: 'top-end',
@@ -1176,32 +1068,56 @@
       this.innerHTML = isPass ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
     });
 
-    // Handle Login Submission
-    loginForm.addEventListener('submit', (e) => {
+    // Handle Login Submission via update_data.php?mode=login
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const userVal = usernameInput.value.trim();
       const passVal = passwordInput.value;
 
-      if (userVal === STATIC_CREDENTIALS.username && passVal === STATIC_CREDENTIALS.password) {
-        isAuthenticated = true;
-        document.getElementById('loggedOperatorName').textContent = userVal;
-
+      if (!userVal || !passVal) {
         Swal.fire({
+          icon: 'warning',
+          title: 'Missing Credentials',
+          text: 'Please enter both username and password.',
+          confirmButtonColor: '#06b6d4'
+        });
+        return;
+      }
+
+      try {
+        const res = await requestUpdateData('login', {
+          username: userVal,
+          password: passVal
+        });
+
+        isAuthenticated = true;
+        currentUser = res.user || { user_id: 1, username: userVal };
+
+        // Persist authenticated session in localStorage
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({
+          isAuthenticated: true,
+          user: currentUser,
+          loggedInAt: Date.now()
+        }));
+
+        document.getElementById('loggedOperatorName').textContent = currentUser.username;
+
+        await Swal.fire({
           icon: 'success',
           title: 'Access Granted',
-          text: 'Connecting to ESP8266-MQ2-01 live telemetry stream...',
-          timer: 1300,
+          text: `Authenticated as ${currentUser.full_name || currentUser.username}. Loading database telemetry...`,
+          timer: 1200,
           showConfirmButton: false
-        }).then(() => {
-          loginView.classList.add('d-none');
-          dashboardView.classList.remove('d-none');
-          initDashboard();
         });
-      } else {
+
+        loginView.classList.add('d-none');
+        dashboardView.classList.remove('d-none');
+        initDashboard();
+      } catch (err) {
         Swal.fire({
           icon: 'error',
           title: 'Authentication Failed',
-          text: 'Invalid operator credentials. Use admin / admin123 for demo access.',
+          text: err.message || 'Invalid operator credentials.',
           confirmButtonColor: '#06b6d4'
         });
       }
@@ -1220,6 +1136,8 @@
       }).then((result) => {
         if (result.isConfirmed) {
           isAuthenticated = false;
+          currentUser = null;
+          localStorage.removeItem(AUTH_STORAGE_KEY);
           if (streamIntervalId) clearInterval(streamIntervalId);
           if (clockIntervalId) clearInterval(clockIntervalId);
           dashboardView.classList.add('d-none');
@@ -1228,16 +1146,94 @@
       });
     });
 
+    // Restore Login Session on Page Load
+    function restoreAuthSession() {
+      try {
+        const rawSession = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (!rawSession) {
+          dashboardView.classList.add('d-none');
+          loginView.classList.remove('d-none');
+          return;
+        }
+
+        const parsed = JSON.parse(rawSession);
+        if (parsed && parsed.isAuthenticated && parsed.user) {
+          isAuthenticated = true;
+          currentUser = parsed.user;
+          document.getElementById('loggedOperatorName').textContent = currentUser.username || 'admin';
+          loginView.classList.add('d-none');
+          dashboardView.classList.remove('d-none');
+          initDashboard();
+          return;
+        }
+      } catch (err) {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      }
+
+      dashboardView.classList.add('d-none');
+      loginView.classList.remove('d-none');
+    }
+
     // =========================================================================
-    // 2. DASHBOARD INITIALIZATION, CLOCK, GAUGE & CHART.JS
+    // 2. DASHBOARD INITIALIZATION, CLOCK, GAUGE & CHART.JS (DATABASE-DRIVEN)
     // =========================================================================
-    function initDashboard() {
+    async function initDashboard() {
       startLiveClock();
       initTelemetryChart();
-      updateGaugeAndTelemetryUI(currentPpm);
-      renderEventsTable();
-      updateKpiCards();
+      await Promise.all([
+        fetchDashboardFromDatabase(),
+        fetchEventsFromDatabase()
+      ]);
       startTelemetryStream();
+    }
+
+    /**
+     * Fetches device status, latest MQ2 reading, active alarm, and telemetry
+     * chart points from `includes/fetch_data.php?scope=dashboard`.
+     */
+    async function fetchDashboardFromDatabase() {
+      try {
+        const data = await requestFetchData({
+          scope: 'dashboard',
+          device_id: DEVICE_ID,
+          limit: 25
+        });
+
+        if (data.device) {
+          GAS_THRESHOLDS.WARNING = Number(data.device.warning_threshold_ppm) || 250;
+          GAS_THRESHOLDS.CRITICAL = Number(data.device.critical_threshold_ppm) || 400;
+        }
+
+        if (Array.isArray(data.stream) && telemetryChart) {
+          telemetryChart.data.labels = data.stream.map(pt => pt.time_label);
+          telemetryChart.data.datasets[0].data = data.stream.map(pt => Number(pt.gas_ppm));
+          telemetryChart.data.datasets[1].data = data.stream.map(() => GAS_THRESHOLDS.WARNING);
+          telemetryChart.data.datasets[2].data = data.stream.map(() => GAS_THRESHOLDS.CRITICAL);
+          telemetryChart.update('none');
+        }
+
+        if (data.latest_reading) {
+          currentPpm = Number(data.latest_reading.gas_ppm) || 0;
+          updateGaugeAndTelemetryUI(
+            currentPpm,
+            Number(data.latest_reading.raw_adc),
+            Number(data.latest_reading.sensor_voltage)
+          );
+        } else {
+          currentPpm = 0;
+          updateGaugeAndTelemetryUI(0, 0, 0);
+        }
+
+        const alarmBanner = document.getElementById('emergencyAlarmBanner');
+        if (data.active_alarm) {
+          document.getElementById('alarmPpmText').textContent = `${data.active_alarm.gas_ppm} PPM`;
+          alarmBanner.classList.remove('d-none');
+        } else if (currentPpm < GAS_THRESHOLDS.CRITICAL) {
+          alarmBanner.classList.add('d-none');
+        }
+      } catch (err) {
+        console.error('Error fetching dashboard data from fetch_data.php:', err.message);
+      }
     }
 
     function startLiveClock() {
@@ -1250,7 +1246,7 @@
       clockIntervalId = setInterval(updateClock, 1000);
     }
 
-    // Initialize Chart.js Real-Time Line Chart
+    // Initialize Chart.js Real-Time Line Chart (Populated from fetch_data.php)
     function initTelemetryChart() {
       const ctx = document.getElementById('gasTelemetryChart').getContext('2d');
       if (telemetryChart) {
@@ -1259,22 +1255,6 @@
 
       const tokens = getChartThemeTokens(currentTheme);
 
-      // Seed last 20 seconds of baseline data
-      const initialLabels = [];
-      const initialData = [];
-      const warnLineData = [];
-      const critLineData = [];
-      const now = Date.now();
-
-      for (let i = 19; i >= 0; i--) {
-        const t = new Date(now - i * 1000);
-        initialLabels.push(formatManilaTimeOnly(t));
-        const seedVal = Math.floor(78 + Math.random() * 18);
-        initialData.push(seedVal);
-        warnLineData.push(GAS_THRESHOLDS.WARNING);
-        critLineData.push(GAS_THRESHOLDS.CRITICAL);
-      }
-
       const gradient = ctx.createLinearGradient(0, 0, 0, 380);
       gradient.addColorStop(0, 'rgba(6, 182, 212, 0.35)');
       gradient.addColorStop(1, 'rgba(6, 182, 212, 0.0)');
@@ -1282,11 +1262,11 @@
       telemetryChart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: initialLabels,
+          labels: [],
           datasets: [
             {
               label: 'MQ2 Concentration (PPM)',
-              data: initialData,
+              data: [],
               borderColor: '#06b6d4',
               backgroundColor: gradient,
               borderWidth: 2.5,
@@ -1298,7 +1278,7 @@
             },
             {
               label: 'Warning Threshold (250 PPM)',
-              data: warnLineData,
+              data: [],
               borderColor: 'rgba(245, 158, 11, 0.75)',
               borderWidth: 1.5,
               borderDash: [6, 6],
@@ -1307,7 +1287,7 @@
             },
             {
               label: 'Critical Leak Threshold (400 PPM)',
-              data: critLineData,
+              data: [],
               borderColor: 'rgba(239, 68, 68, 0.85)',
               borderWidth: 1.5,
               borderDash: [4, 4],
@@ -1365,7 +1345,7 @@
     }
 
     // Update SVG Gauge, Badges, Telemetry Metrics, and Alarm Banner
-    function updateGaugeAndTelemetryUI(ppm) {
+    function updateGaugeAndTelemetryUI(ppm, explicitAdc = null, explicitVoltage = null) {
       const clampedPpm = Math.max(0, Math.min(GAS_THRESHOLDS.MAX_GAUGE, Math.round(ppm)));
       const arcLength = 298.45;
       const ratio = clampedPpm / GAS_THRESHOLDS.MAX_GAUGE;
@@ -1383,11 +1363,16 @@
       gaugeArc.style.strokeDashoffset = dashOffset;
       livePpmEl.textContent = clampedPpm;
 
-      // Simulated ESP8266 12-bit ADC (0 - 4095) and Vout (0 - 3.3V)
-      const simulatedAdc = Math.min(4095, Math.round((clampedPpm / 1000) * 3850 + 120));
-      const simulatedVoltage = ((simulatedAdc / 4095) * 3.3).toFixed(2);
-      telemetryAdc.textContent = `${simulatedAdc} / 4095`;
-      telemetryVoltage.textContent = `${simulatedVoltage} V`;
+      // Use database raw_adc and sensor_voltage directly when provided
+      const adcVal = explicitAdc !== null && !Number.isNaN(explicitAdc)
+        ? explicitAdc
+        : Math.min(4095, Math.round((clampedPpm / 1000) * 3850 + 120));
+      const voltageVal = explicitVoltage !== null && !Number.isNaN(explicitVoltage)
+        ? Number(explicitVoltage).toFixed(2)
+        : ((adcVal / 4095) * 3.3).toFixed(2);
+
+      telemetryAdc.textContent = `${adcVal} / 4095`;
+      telemetryVoltage.textContent = `${voltageVal} V`;
 
       if (clampedPpm >= GAS_THRESHOLDS.CRITICAL) {
         // CRITICAL LEAKAGE STATE
@@ -1438,144 +1423,57 @@
       }
     }
 
-    // Real-Time 1Hz Telemetry Loop
+    // Real-Time Database Polling Loop (Fetches live telemetry & events from fetch_data.php)
     function startTelemetryStream() {
       if (streamIntervalId) clearInterval(streamIntervalId);
 
-      streamIntervalId = setInterval(() => {
+      streamIntervalId = setInterval(async () => {
         if (!isStreaming || !isAuthenticated) return;
 
-        if (simulationMode === 'NORMAL') {
-          const delta = Math.floor(Math.random() * 11) - 5;
-          currentPpm = Math.max(68, Math.min(115, currentPpm + delta));
-        } else if (simulationMode === 'GRADUAL_SPIKE') {
-          if (currentPpm < 530) {
-            currentPpm += Math.floor(28 + Math.random() * 24);
-          } else {
-            currentPpm = 525 + Math.floor(Math.random() * 20);
-          }
-
-          if (currentPpm >= GAS_THRESHOLDS.CRITICAL && !spikeCooldown) {
-            spikeCooldown = true;
-            appendNewEvent({
-              nodeId: 'ESP8266-MQ2-01',
-              ppm: currentPpm,
-              type: 'CRITICAL_LEAK',
-              typeLabel: 'Critical Gas Leakage',
-              action: 'Gradual leak threshold crossed; solenoid shutoff & alarm engaged'
-            });
-          }
-        }
-
-        pushTelemetryPoint(currentPpm);
-      }, 1000);
+        await Promise.all([
+          fetchDashboardFromDatabase(),
+          fetchEventsFromDatabase()
+        ]);
+      }, 2000);
     }
 
-    function pushTelemetryPoint(ppmVal) {
-      updateGaugeAndTelemetryUI(ppmVal);
+    // =========================================================================
+    // 3. ALARM ACKNOWLEDGMENT & STREAM CONTROLS (USES update_data.php)
+    // =========================================================================
+    async function acknowledgeAndResetAlarm(actionNote) {
+      try {
+        await requestUpdateData('acknowledge', {
+          device_id: DEVICE_ID,
+          user_id: currentUser ? currentUser.user_id : 1,
+          action_note: actionNote
+        });
 
-      if (!telemetryChart) return;
-      const nowLabel = formatManilaTimeOnly(new Date());
+        document.getElementById('emergencyAlarmBanner').classList.add('d-none');
 
-      telemetryChart.data.labels.push(nowLabel);
-      telemetryChart.data.datasets[0].data.push(ppmVal);
-      telemetryChart.data.datasets[1].data.push(GAS_THRESHOLDS.WARNING);
-      telemetryChart.data.datasets[2].data.push(GAS_THRESHOLDS.CRITICAL);
+        await Promise.all([
+          fetchDashboardFromDatabase(),
+          fetchEventsFromDatabase()
+        ]);
 
-      if (telemetryChart.data.labels.length > 25) {
-        telemetryChart.data.labels.shift();
-        telemetryChart.data.datasets.forEach(ds => ds.data.shift());
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: 'success',
+          title: 'Alarm acknowledged & logged in database',
+          showConfirmButton: false,
+          timer: 2000
+        });
+      } catch (err) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Update Failed',
+          text: err.message
+        });
       }
-
-      telemetryChart.update();
     }
-
-    // =========================================================================
-    // 3. HARDWARE SIMULATION CONTROLS
-    // =========================================================================
-    const simNormalBtn = document.getElementById('simNormalBtn');
-    const simGradualSpikeBtn = document.getElementById('simGradualSpikeBtn');
-
-    function setActiveSimButton(activeBtn) {
-      [simNormalBtn, simGradualSpikeBtn].forEach(btn => btn.classList.remove('active'));
-      if (activeBtn) activeBtn.classList.add('active');
-    }
-
-    simNormalBtn.addEventListener('click', () => {
-      simulationMode = 'NORMAL';
-      spikeCooldown = false;
-      currentPpm = 85;
-      setActiveSimButton(simNormalBtn);
-      pushTelemetryPoint(currentPpm);
-    });
-
-    simGradualSpikeBtn.addEventListener('click', () => {
-      simulationMode = 'GRADUAL_SPIKE';
-      spikeCooldown = false;
-      setActiveSimButton(simGradualSpikeBtn);
-      Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon: 'warning',
-        title: 'Simulating gradual gas accumulation...',
-        showConfirmButton: false,
-        timer: 2000
-      });
-    });
-
-    document.getElementById('simEmergencyLeakBtn').addEventListener('click', () => {
-      simulationMode = 'GRADUAL_SPIKE';
-      spikeCooldown = true;
-      currentPpm = Math.floor(640 + Math.random() * 85);
-      setActiveSimButton(null);
-      pushTelemetryPoint(currentPpm);
-
-      appendNewEvent({
-        nodeId: 'ESP8266-MQ2-01',
-        ppm: currentPpm,
-        type: 'CRITICAL_LEAK',
-        typeLabel: 'Critical Gas Leakage',
-        action: 'Instant critical leak detected; gas valve closed & siren triggered'
-      });
-
-      Swal.fire({
-        icon: 'error',
-        title: 'CRITICAL GAS LEAKAGE!',
-        html: `MQ2 Sensor detected <strong class="text-danger font-mono">${currentPpm} PPM</strong>.<br>Event has been logged to the history table.`,
-        confirmButtonColor: '#ef4444'
-      });
-    });
-
-    function performSystemReset(actionNote) {
-      simulationMode = 'NORMAL';
-      spikeCooldown = false;
-      currentPpm = 76;
-      setActiveSimButton(simNormalBtn);
-      pushTelemetryPoint(currentPpm);
-
-      appendNewEvent({
-        nodeId: 'ESP8266-MQ2-01',
-        ppm: currentPpm,
-        type: 'SYSTEM_INFO',
-        typeLabel: 'System Online / Calibration',
-        action: actionNote
-      });
-    }
-
-    document.getElementById('simResetSystemBtn').addEventListener('click', () => {
-      performSystemReset('Operator triggered sensor recalibration & alarm reset');
-      Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon: 'success',
-        title: 'Sensor recalibrated to clean air baseline',
-        showConfirmButton: false,
-        timer: 2000
-      });
-    });
 
     document.getElementById('acknowledgeAlarmBtn').addEventListener('click', () => {
-      performSystemReset('Operator acknowledged critical alarm & restored normal monitoring');
+      acknowledgeAndResetAlarm('Operator acknowledged critical alarm & restored normal monitoring');
     });
 
     // Pause / Resume Stream Button
@@ -1587,61 +1485,53 @@
     });
 
     // =========================================================================
-    // 4. TRIGGERED EVENTS LOG, FILTERING & KPI UPDATES
+    // 4. TRIGGERED EVENTS LOG, FILTERING & KPI UPDATES (FROM fetch_data.php)
     // =========================================================================
-    function appendNewEvent({ nodeId, ppm, type, typeLabel, status, action }) {
-      const now = new Date();
-      const newEvt = {
-        id: `EVT-${nextEventSeq++}`,
-        timestampObj: now,
-        isoDate: getManilaISODate(now),
-        formattedTime: formatManilaDateTime(now),
-        nodeId,
-        ppm,
-        type,
-        typeLabel,
-        status,
-        action
-      };
-
-      eventLogs.unshift(newEvt);
-      renderEventsTable();
-      updateKpiCards();
-    }
-
-    function updateKpiCards() {
-      const criticalCount = eventLogs.filter(e => e.type === 'CRITICAL_LEAK').length;
-      const peakPpm = eventLogs.reduce((max, e) => (e.ppm > max ? e.ppm : max), 0);
-
-      document.getElementById('kpiCriticalCount').textContent = criticalCount;
-      document.getElementById('kpiTotalEvents').textContent = eventLogs.length;
-      document.getElementById('kpiPeakPpm').textContent = peakPpm;
-    }
-
-    function getFilteredEvents() {
+    async function fetchEventsFromDatabase() {
       const typeFilter = document.getElementById('filterEventType').value;
       const startDate = document.getElementById('filterStartDate').value;
       const endDate = document.getElementById('filterEndDate').value;
-      const searchQuery = document.getElementById('filterSearchInput').value.trim().toLowerCase();
+      const searchQuery = document.getElementById('filterSearchInput').value.trim();
 
-      return eventLogs.filter(evt => {
-        if (typeFilter !== 'ALL' && evt.type !== typeFilter) {
-          return false;
+      try {
+        const data = await requestFetchData({
+          scope: 'events',
+          type: typeFilter,
+          start_date: startDate,
+          end_date: endDate,
+          search: searchQuery
+        });
+
+        eventLogs = Array.isArray(data.events) ? data.events : [];
+
+        if (data.kpis) {
+          document.getElementById('kpiCriticalCount').textContent = Number(data.kpis.critical_count) || 0;
+          document.getElementById('kpiTotalEvents').textContent = Number(data.kpis.total_events) || 0;
+          document.getElementById('kpiPeakPpm').textContent = Number(data.kpis.peak_ppm) || 0;
+          document.getElementById('totalCountText').textContent = Number(data.kpis.total_events) || 0;
         }
-        if (startDate && evt.isoDate < startDate) {
-          return false;
-        }
-        if (endDate && evt.isoDate > endDate) {
-          return false;
-        }
-        if (searchQuery) {
-          const haystack = `${evt.id} ${evt.nodeId} ${evt.typeLabel} ${evt.status} ${evt.action} ${evt.ppm}`.toLowerCase();
-          if (!haystack.includes(searchQuery)) {
-            return false;
-          }
-        }
-        return true;
-      });
+
+        renderEventsTable();
+      } catch (err) {
+        console.error('Error fetching events from fetch_data.php:', err.message);
+        eventLogs = [];
+        renderEventsTable();
+      }
+    }
+
+    function getFilteredEvents() {
+      const searchQuery = document.getElementById('filterSearchInput').value.trim().toLowerCase();
+      if (!searchQuery) {
+        return eventLogs;
+      }
+
+      return eventLogs.filter(evt =>
+        String(evt.id || '').toLowerCase().includes(searchQuery) ||
+        String(evt.nodeId || '').toLowerCase().includes(searchQuery) ||
+        String(evt.typeLabel || '').toLowerCase().includes(searchQuery) ||
+        String(evt.status || '').toLowerCase().includes(searchQuery) ||
+        String(evt.action || '').toLowerCase().includes(searchQuery)
+      );
     }
 
     function getEventBadgeHtml(type, label) {
@@ -1659,14 +1549,13 @@
       const tbody = document.getElementById('eventsTableBody');
 
       document.getElementById('filteredCountText').textContent = filtered.length;
-      document.getElementById('totalCountText').textContent = eventLogs.length;
 
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="text-center py-5 text-adaptive-muted">
+            <td colspan="6" class="text-center py-5 text-adaptive-muted">
               <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-              No triggered events match your current filter criteria.
+              No triggered events found in database for your current filter criteria.
             </td>
           </tr>
         `;
@@ -1686,25 +1575,30 @@
             <td class="font-mono small text-adaptive-primary">${evt.formattedTime}</td>
             <td class="font-mono small">${evt.nodeId}</td>
             <td class="font-mono ${ppmColorClass}">${evt.ppm} PPM</td>
-            <td>${getEventBadgeHtml(evt.type, evt.typeLabel)}</td>
-            <td class="pe-3 small text-adaptive-muted">${evt.action}</td>
+            <td>${evt.typeLabel}</td>
+            <td class="pe-3 small text-adaptive-muted d-none">${evt.action}</td>
           </tr>
         `;
       }).join('');
     }
 
-    // Attach Filter Event Listeners
+    // Attach Filter Event Listeners (Queries includes/fetch_data.php?scope=events)
     ['filterEventType', 'filterStartDate', 'filterEndDate'].forEach(id => {
-      document.getElementById(id).addEventListener('change', renderEventsTable);
+      document.getElementById(id).addEventListener('change', fetchEventsFromDatabase);
     });
-    document.getElementById('filterSearchInput').addEventListener('input', renderEventsTable);
+
+    let searchDebounceTimer = null;
+    document.getElementById('filterSearchInput').addEventListener('input', () => {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(fetchEventsFromDatabase, 250);
+    });
 
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
       document.getElementById('filterEventType').value = 'ALL';
       document.getElementById('filterStartDate').value = '';
       document.getElementById('filterEndDate').value = '';
       document.getElementById('filterSearchInput').value = '';
-      renderEventsTable();
+      fetchEventsFromDatabase();
     });
 
     // =========================================================================
@@ -1716,7 +1610,7 @@
         Swal.fire({
           icon: 'info',
           title: 'No Events to Export',
-          text: 'Adjust your filters so at least one event is visible.'
+          text: 'Adjust your filters so at least one database event is visible.'
         });
         return;
       }
@@ -1728,8 +1622,8 @@
         evt.nodeId,
         evt.ppm,
         `"${evt.typeLabel}"`,
-        `"${evt.status}"`,
-        `"${evt.action.replace(/"/g, '""')}"`
+        `"${evt.status || ''}"`,
+        `"${String(evt.action || '').replace(/"/g, '""')}"`
       ]);
 
       const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
@@ -1796,7 +1690,6 @@
             <td class="font-mono fw-bold">${evt.ppm}</td>
             <td>${evt.typeLabel}</td>
             <td>${evt.status}</td>
-            <td>${evt.action}</td>
           </tr>
         `).join('');
       }
@@ -1809,6 +1702,8 @@
     document.getElementById('printReportBtn').addEventListener('click', () => {
       window.print();
     });
+
+    restoreAuthSession();
   </script>
 </body>
 </html>
